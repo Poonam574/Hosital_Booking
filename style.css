@@ -1,0 +1,48 @@
+body {
+    background-color: #FFEB3B; /* light blue background */
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+
+.container {
+    max-width: 500px;          /* narrower container */
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.9); /* slightly transparent */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Inputs and selects - medium size, narrower width */
+input[type="text"],
+input[type="number"],
+input[type="datetime-local"],
+select {
+    padding: 8px 10px;
+    height: 40px;
+    width: 100%;               /* fill container width */
+    max-width: 300px;          /* limit width to 300px */
+    border-radius: 5px;
+    border: 1px solid #000000;
+    font-size: 16px;
+}
+
+/* Buttons - medium height, smaller width */
+button {
+    padding: 10pxpx 15px;
+    height: 42px;
+    width: 150px;              /* smaller button width */
+    background: #0d0d0e;
+    color: #fff;
+    border: none;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #2980b9;
+}

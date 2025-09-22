@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Hospital AI</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    input, button { padding: 10px; margin: 5px; }
+  </style>
+</head>
+<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+
+
+<body>
+  <h1>🏥 Smart Hospital Appointment System</h1>
+
+  <h3>Doctor Recommendation</h3>
+  <form action="/recommend" method="post">
+    <input type="text" name="symptoms" placeholder="Enter symptoms (e.g. chest pain)">
+    <button type="submit">Find Doctor</button>
+  </form>
+<h3>Book Appointment</h3>
+<form action="/book" method="post">
+    <input type="text" name="name" placeholder="Patient Name" required>
+    <input type="number" name="age" placeholder="Age" required>
+    <input type="text" name="symptoms" placeholder="Symptoms" required>
+    <select name="doctor_id" required>
+        <option value="1">Dr. John Smith (Cardiologist)</option>
+        <option value="2">Dr. Emily Brown (Dermatologist)</option>
+        <option value="3">Dr. David Lee (General Physician)</option>
+    </select>
+    <input type="datetime-local" name="scheduled_time" required>
+    <button type="submit">Book Appointment</button>
+</form>
+
+<!-- Area to show submitted info -->
+<div id="appointmentInfo" style="margin-top:20px; border:1px solid #ccc; padding:10px;"></div>
+
+<script>
+const form = document.getElementById("bookForm");
+form.addEventListener("submit", async (e) => {
+    e.preventDefault(); // Prevent page reload
+
+    const formData = new FormData(form);
+    const data = {};
+    formData.forEach((value, key) => (data[key] = value));
+
+    const response = await fetch("/book", {
+        method: "POST",
+        body: new URLSearchParams(data)
+    });
+
+    const result = await response.json();
+
+    // Display the appointment info
+    document.getElementById("appointmentInfo").innerHTML = `
+        <h3>Appointment Booked Successfully!</h3>
+        <p><b>Patient Name:</b> ${result.patient_name}</p>
+        <p><b>Age:</b> ${result.age}</p>
+        <p><b>Symptoms:</b> ${result.symptoms}</p>
+        <p><b>Doctor Name:</b> ${result.doctor_name}</p>
+        <p><b>Specialty:</b> ${result.specialty}</p>
+        <p><b>Avg Consult Time:</b> ${result.avg_consult_time} mins</p>
+        <p><b>Scheduled Time:</b> ${result.scheduled_time}</p>
+        <p><b>Status:</b> ${result.status}</p>
+    `;
+});
+</script>
+
+<h3>Predict Waiting Time</h3>
+  <form action="/predict" method="post">
+    <input type="number" name="num_patients" placeholder="Patients waiting">
+    <input type="number" name="avg_consult_time" placeholder="Doctor consult time">
+    <button type="submit">Predict</button>
+  </form>
+</body>
+</html>
